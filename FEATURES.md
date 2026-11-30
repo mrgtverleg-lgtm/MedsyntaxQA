@@ -1,5 +1,7 @@
 # Features
 
+> **What this file contains:** a list of what the Medsyntax editor can do today (query input, syntax visualisation, syntax checks, the scope-driven editor, sharing, embedding and tooling), followed by a TODO list of open bugs, testing tasks, code-quality items, documentation tasks and ideas. Update the feature sections when a feature changes, and tick off or add TODO items as work is done.
+
 Medsyntax is a syntax assistant for (medical) search engine queries with a scope-driven editor.
 
 ## Query input
