@@ -10,7 +10,7 @@ const PALETTE = ['#d7263d', '#9a5800', '#3f7a1c', '#7b3fa0', '#1f6fd1', '#00796b
 const col = i => PALETTE[i % PALETTE.length];
 const E = (key, label, hint, i, extra) => Object.assign({ key, label, hint, color: col(i), op: 'AND', include: true }, extra || {});
 
-// The library shows 8 mnemonics, chosen to keep step 1 simple for nurses who are new to literature searching.
+// The library shows 9 mnemonics, chosen to keep step 1 simple for nurses who are new to literature searching.
 // Users can add as many of their own as they like under My mnemonics.
 const LIBRARY = [
   { id: 'PICO', name: 'PICO', useFor: 'Effects of a treatment, therapy or intervention', elements: [
@@ -59,6 +59,10 @@ const LIBRARY = [
     E('I', 'Index test', 'Which test are you evaluating?', 1),
     E('R', 'Reference test', 'What is the gold standard?', 2, { include: false }),
     E('D', 'Diagnosis', 'Which target condition?', 3)] },
+  { id: 'PCC', name: 'PCC', useFor: 'Scoping reviews', elements: [
+    E('P', 'Population', 'Who are the participants?', 0),
+    E('C', 'Concept', 'Which concept, phenomenon or topic are you mapping?', 1),
+    E('C', 'Context', 'Which setting, culture or location?', 2)] },
 ];
 
 const EXAMPLE_CUSTOM = { id: 'my:LSI', name: 'LSI', custom: true, useFor: 'Example custom mnemonic: library instruction', elements: [

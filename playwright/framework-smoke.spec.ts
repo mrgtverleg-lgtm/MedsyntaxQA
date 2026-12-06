@@ -47,6 +47,19 @@ test('picking PICO opens the search editor', async ({ page }) => {
     await expect(page.locator('.full-query')).toHaveClass(/empty/);
 });
 
+// PCC (Population, Concept, Context) is the JBI mnemonic for scoping reviews.
+test('picking PCC opens three boxes: Population, Concept and Context', async ({ page }) => {
+    await page.goto(URL);
+    const card = page.locator('.card[data-id="PCC"]');
+    await expect(card).toContainText('Scoping reviews');
+    await card.click();
+    await expect(page.locator('.fw-bar .fwname')).toHaveText('PCC');
+    for (let i = 0; i < 3; i++) await expect(page.locator(`#f-v${i}`)).toBeVisible();
+    await expect(page.locator('#f-v3')).toHaveCount(0);
+    const labels = ['Population', 'Concept', 'Context'];
+    for (let i = 0; i < 3; i++) await expect(page.locator(`label[for="f-v${i}"]`)).toContainText(labels[i]);
+});
+
 test('Load example fills the query and the visualisation without warnings', async ({ page }) => {
     await openPico(page);
     await page.getByRole('button', { name: 'Load example' }).click();
