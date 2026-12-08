@@ -20,6 +20,12 @@ test.afterEach(async () => {
     expect(errors, 'JavaScript errors on the page').toEqual([]);
 });
 
+test('menu links to the other Medsyntax versions', async ({ page }) => {
+    await page.goto(URL);
+    const menu = page.getByRole('navigation', { name: 'Medsyntax tools' });
+    await expect(menu.getByRole('link', { name: 'MedSyntaxMulti' })).toHaveAttribute('href', 'https://tedoutlook.github.io/medsyntaxqa/workspace/');
+});
+
 async function openPico(page) {
     await page.goto(URL);
     await page.locator('.card[data-id="PICO"]').click();
