@@ -36,7 +36,8 @@ The user is a master's student in Health Informatics who is learning to code. Te
 
 ## Project structure
 
-- `framework/`: the main Medsyntax Framework page (`index.html`, `style.css`, `framework.js`, and `scripts/` with the parser `medsyntax-engine.js` and `mesh-check.js`).
+- `framework/`: the main Medsyntax Framework page (`index.html`, `style.css`, `framework.js`, and `scripts/` with the parser `medsyntax-engine.js`, `mesh-check.js` and `usage.js`).
+  - `scripts/usage.js` counts visits in Matomo, without cookies. The page address holds the whole search (`?s=…`), so it sends only fixed texts. Never add Matomo's own tracking code: it sends the page address. Tests: `playwright/framework-usage.spec.ts`.
   - The menu (`<nav class="menu">` in `framework/index.html`) links to the other Medsyntax versions: Medsyntax Editor, Medsyntax Framework and MedSyntaxMulti (`https://tedoutlook.github.io/medsyntaxqa/workspace/`), followed by "Report an issue". New versions go next to the other versions, before "Report an issue". The test "menu links to the other Medsyntax versions" in `playwright/framework-smoke.spec.ts` checks these links.
 - `medsyntax-app.html`: the older single-file Medsyntax editor, kept because `workspace/` and some tests use it.
 - `workspace/`: the experimental MedsyntaxQA version (v0.1).

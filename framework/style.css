@@ -235,6 +235,8 @@ html.greyscale { filter: grayscale(100%); }
 .step-link:hover { text-decoration: underline; }
 .fw-bar .btn-row { margin-left: auto; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 18px 28px; color: var(--muted); font-size: .85rem; }
+.site-footer .usage { margin-top: 6px; }
+.site-footer label { white-space: nowrap; }
 .site-footer a { color: var(--accent); }
 
 /* "No framework": concept blocks */
